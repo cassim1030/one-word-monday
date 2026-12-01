@@ -11,5 +11,11 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 const LINE = 'Mondaze';
 
+// Refuse to write an entry the gate would reject: the word must be
+// non-blank and within the gate's 16-character limit.
+if (LINE.trim().length === 0 || [...LINE].length > 16) {
+  throw new Error('entry word fails the gate: blank or over 16 characters');
+}
+
 mkdirSync(OUTPUT_DIR, { recursive: true });
 writeFileSync(join(OUTPUT_DIR, 'entry.txt'), LINE + '\n', 'utf8');
